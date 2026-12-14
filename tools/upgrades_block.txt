@@ -1,0 +1,7 @@
+  const UPGRADES = [
+    { id: 'atk', name: '刃之铭刻', desc: '攻击力 +1', max: 1, costs: [200], icon: 'blade' },
+    { id: 'hp', name: '血之铭刻', desc: '最大生命 +5', max: 1, costs: [150], icon: 'heart' },
+    { id: 'mp', name: '魔之铭刻', desc: '最大魔力 +5', max: 1, costs: [150], icon: 'drop' },
+    { id: 'shield', name: '守之铭刻', desc: '防御力 +1', max: 1, costs: [200], icon: 'shield' },
+    { id: 'school', name: '流派', desc: '开局可以选择一个特殊道具流派', max: 1, costs: [100], icon: 'oath' },
+  ];
