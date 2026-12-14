@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0714">
+  <meta name="description" content="像素魔刃：回响 —— 第一人称回合制 Roguelike。观察敌人意图，试探弱点，手绘符阵。">
+  <title>像素魔刃：回响 · Pixel Blade: Echo</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-swords" viewBox="0 0 24 24"><path d="M4 3l6 3 2 2-2 2-2-2-3-6zM20 3l-6 3-2 2 2 2 2-2 3-6z"/><path d="M4 21l6-6M20 21l-6-6"/><path d="M3 18l3 3M21 18l-3 3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6l8-3z"/><path d="M12 8v7"/></symbol>
+  <symbol id="i-magic" viewBox="0 0 24 24"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z"/><path d="M19 3v3M17.5 4.5h3M5 18v3M3.5 19.5h3"/></symbol>
+  <symbol id="i-skull" viewBox="0 0 24 24"><path d="M5 11a7 7 0 1 1 14 0c0 2-1 3-2 4v3h-3v2h-4v-2H7v-3c-1-1-2-2-2-4z"/><path d="M9 11h.01M15 11h.01"/><path d="M10 19v2M14 19v2"/></symbol>
+  <symbol id="i-campfire" viewBox="0 0 24 24"><path d="M12 3c3 4 1 5 3 8 1-1 2-3 2-3 2 4 1 8-2 10-1 .8-2 1-3 1s-2-.2-3-1C6 16 5 12 7 8c0 0 1 2 2 3 2-3 0-4 3-8z"/><path d="M5 21l14-2M5 19l14 2"/></symbol>
+  <symbol id="i-shop" viewBox="0 0 24 24"><path d="M4 9l2-5h12l2 5"/><path d="M3 9h18v12H3z"/><path d="M8 9v4a4 4 0 0 0 8 0V9"/></symbol>
+  <symbol id="i-chest" viewBox="0 0 24 24"><path d="M3 10a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v10H3V10z"/><path d="M3 13h18M10 13v4h4v-4"/><path d="M5 7V5h14v2"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 7l4 4 5-7 5 7 4-4-2 13H5L3 7z"/><path d="M5 20h14"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21S3 15 3 9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 12-9 12z"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2s7 7 7 12a7 7 0 0 1-14 0c0-5 7-12 7-12z"/><path d="M9 15a3 3 0 0 0 3 3"/></symbol>
+  <symbol id="i-blade" viewBox="0 0 24 24"><path d="M18 2l4 4-11 11-4-4L18 2z"/><path d="M7 13l4 4-3 3-4-4 3-3z"/><path d="M5 17l2 2"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-crystal" viewBox="0 0 24 24"><path d="M12 2l7 6-7 14L5 8l7-6z"/><path d="M5 8h14M12 2v20M9 8l3 14 3-14"/></symbol>
+  <symbol id="i-fang" viewBox="0 0 24 24"><path d="M5 3c0 8 3 18 7 18s7-10 7-18L12 8 5 3z"/><path d="M12 8v6"/></symbol>
+  <symbol id="i-feather" viewBox="0 0 24 24"><path d="M20 4c-8 0-14 5-14 13v3M20 4c0 8-5 14-13 14"/><path d="M8 16l8-8"/></symbol>
+  <symbol id="i-oath" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M9 14l-2 8 5-3 5 3-2-8"/></symbol>
+  <symbol id="i-bead" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="12" cy="7" r="3"/><circle cx="18" cy="12" r="3"/><circle cx="12" cy="17" r="3"/></symbol>
+  <symbol id="i-pick" viewBox="0 0 24 24"><path d="M3 6c4-4 14-4 18 0-6 0-12 6-12 12L3 6z"/><path d="M9 18l-4 4"/></symbol>
+  <symbol id="i-ember" viewBox="0 0 24 24"><path d="M12 3c4 6 5 8 5 12a5 5 0 0 1-10 0c0-3 2-5 3-7 1 2 2 2 2 2 0-3 0-5 0-7z"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 2c4 5 6 8 6 12a6 6 0 0 1-12 0c0-3 2-5 3-8 0 2 1 3 2 3 0-3 0-5 1-7z"/><path d="M12 12c1 2 2 3 2 5a2 2 0 0 1-4 0c0-2 1-3 2-5z"/></symbol>
+  <symbol id="i-frost" viewBox="0 0 24 24"><path d="M12 2v20M3 7l18 10M21 7L3 17"/><path d="M12 6l-2-2M12 6l2-2M12 18l-2 2M12 18l2 2M5 9l-2 .5M5 9l.5-2M19 15l2-.5M19 15l-.5 2M19 9l2 .5M19 9l.5-2M5 15l-2-.5M5 15l-.5 2"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></symbol>
+  <symbol id="i-drain" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1-8 5"/><path d="M4 3v5h5"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-heal" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3z"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v10M9 9h4a2 2 0 0 1 0 4H9h5"/></symbol>
+  <symbol id="i-shard" viewBox="0 0 24 24"><path d="M12 2l6 6-2 12-4 2-4-2L6 8l6-6z"/><path d="M6 8h12M12 2v20"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h7v16H4V4zM13 4h7v16h-7V4z"/><path d="M7 8h1M7 12h1M16 8h1M16 12h1"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 6L20 5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8V4z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v6a5 5 0 0 1-10 0V4z"/><path d="M7 6H3v2a4 4 0 0 0 4 4M17 6h4v2a4 4 0 0 1-4 4"/><path d="M12 15v5M8 21h8"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></symbol>
+  <symbol id="i-atk-left" viewBox="0 0 24 24"><path d="M20 4L8 16"/><path d="M8 16h7M8 16V9"/></symbol>
+  <symbol id="i-atk-right" viewBox="0 0 24 24"><path d="M4 4l12 12"/><path d="M16 16H9M16 16V9"/></symbol>
+  <symbol id="i-atk-thrust" viewBox="0 0 24 24"><path d="M12 22V6"/><path d="M8 10l4-4 4 4"/><path d="M6 21h12"/></symbol>
+  <symbol id="i-atk-chop" viewBox="0 0 24 24"><path d="M12 2v16"/><path d="M8 14l4 4 4-4"/></symbol>
+  <symbol id="i-atk-sweep" viewBox="0 0 24 24"><path d="M2 12h19"/><path d="M17 8l4 4-4 4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/></symbol>
+  <symbol id="i-attack" viewBox="0 0 24 24"><path d="M4 20L18 6M14 4l6 6M4 16l4 4"/></symbol>
+  <symbol id="i-skill" viewBox="0 0 24 24"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z"/></symbol>
+</svg>
+
+<div id="app">
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- ============================ TITLE ============================ -->
+  <section class="screen title-screen active" id="screen-title">
+    <div class="title-top">
+      <div class="title-build">EARLY ACCESS · v1.0</div>
+      <button class="icon-btn ghost" data-action="settings" aria-label="设置"><svg class="icon"><use href="#i-gear"/></svg></button>
+    </div>
+    <div class="title-main">
+      <div class="kicker">暗影地牢 · 第一人称 · 回合制</div>
+      <h1 class="logo" aria-label="像素魔刃 回响">
+        <span class="logo-main">像素魔刃</span>
+        <span class="logo-echo"><i></i>回 响<i></i></span>
+      </h1>
+      <div class="logo-en">P I X E L &nbsp; B L A D E &nbsp;: &nbsp; E C H O</div>
+      <p class="title-flavor">剑刃只能切开血肉，<br>唯有回响，能切开命运。</p>
+      <div class="title-actions">
+        <button class="btn btn-primary btn-xl" data-action="start-run">
+          <svg class="icon"><use href="#i-play"/></svg>
+          <span>开始回响</span><small>NEW RUN</small>
+        </button>
+        <button class="btn btn-xl hidden" data-action="continue-run" id="continue-run">
+          <svg class="icon"><use href="#i-arrow"/></svg>
+          <span>继续游戏</span><small>CONTINUE</small>
+        </button>
+        <div class="title-secondary">
+          <button class="btn" data-action="shrine"><svg class="icon"><use href="#i-shard"/></svg>回响圣坛 <b class="shard-count" data-bind="shards">0</b></button>
+          <button class="btn" data-action="codex"><svg class="icon"><use href="#i-book"/></svg>图鉴</button>
+          <button class="btn" data-action="test-stage"><svg class="icon"><use href="#i-skull"/></svg>特效测试</button>
+          <button class="btn" data-action="update-notes"><svg class="icon"><use href="#i-book"/></svg>更新说明</button>
+          <button class="btn" data-action="settings"><svg class="icon"><use href="#i-gear"/></svg>设置</button>
+        </div>
+      </div>
+      <div class="title-stats" id="title-stats"></div>
+    </div>
+    <div class="title-footer">
+      <span>键盘 <kbd>A</kbd> 攻击 · <kbd>D</kbd> 防御 · <kbd>M</kbd> 魔法 · <kbd>1-5</kbd> 斩击</span>
+      <span class="dot">·</span>
+      <span>鼠标 / 手指拖拽绘制符阵</span>
+    </div>
+  </section>
+
+  <!-- ============================ SHRINE ============================ -->
+  <section class="screen sheet-screen" id="screen-shrine">
+    <header class="sheet-head">
+      <button class="icon-btn" data-action="back" data-back="title" aria-label="返回"><svg class="icon"><use href="#i-back"/></svg></button>
+      <div class="sheet-title"><span class="kicker">META PROGRESSION</span><h2>回响圣坛</h2></div>
+      <div class="shard-balance"><svg class="icon"><use href="#i-shard"/></svg><b data-bind="shards">0</b></div>
+    </header>
+    <div class="sheet-body shrine-body">
+      <p class="lede">每一次坠落都会留下回响。用它们铭刻你的下一世。</p>
+      <div class="upgrade-list" id="upgrade-list"></div>
+      <p class="hint">回响碎片在死亡后保留；铭刻永久生效。</p>
+    </div>
+  </section>
+
+  <!-- ============================ CODEX ============================ -->
+  <section class="screen sheet-screen" id="screen-codex">
+    <header class="sheet-head">
+      <button class="icon-btn" data-action="back" data-back="title" aria-label="返回"><svg class="icon"><use href="#i-back"/></svg></button>
+      <div class="sheet-title"><span class="kicker">ARCHIVE</span><h2>图鉴</h2></div>
+      <div class="codex-count" id="codex-progress">0 / 0</div>
+    </header>
+    <div class="sheet-body">
+      <p class="lede" id="codex-lede">符阵、怪物与遗物。你见过的，才会留在这里。</p>
+      <div class="codex-tabs" id="codex-tabs">
+        <button data-codex-tab="spell" class="on">魔法图鉴</button>
+        <button data-codex-tab="monster">怪物图鉴</button>
+        <button data-codex-tab="item">道具图鉴</button>
+        <button data-codex-tab="term">词条图鉴</button>
+      </div>
+      <div class="codex-filters" id="codex-filters"></div>
+      <div class="codex-grid" id="codex-grid"></div>
+      <div class="tips-grid" id="codex-tips">
+        <div class="tip"><b>试探</b><span>同一种斩击命中两次仍未击破，就换一种。敌人的弱点不会自己开口。</span></div>
+        <div class="tip"><b>击破</b><span>命中弱点累积到阈值，会击碎护盾并让敌人失衡一回合。</span></div>
+        <div class="tip"><b>画符</b><span>多笔绘制可以拼成同一个符阵；符阵必须与预设完全一致。</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ SETTINGS ============================ -->
+  <section class="screen sheet-screen" id="screen-settings">
+    <header class="sheet-head">
+      <button class="icon-btn" data-action="back" data-back="title" aria-label="返回"><svg class="icon"><use href="#i-back"/></svg></button>
+      <div class="sheet-title"><span class="kicker">OPTIONS</span><h2>设置</h2></div>
+      <div></div>
+    </header>
+    <div class="sheet-body settings-body">
+      <div class="setting-row">
+        <div><b>屏幕震动</b><span>受到攻击与击破弱点时的镜头反馈</span></div>
+        <button class="switch" data-action="toggle-shake" id="toggle-shake" role="switch" aria-checked="true"><i></i></button>
+      </div>
+      <div class="setting-row">
+        <div><b>音量</b><span>音效与氛围声</span></div>
+        <div class="slider-wrap"><input type="range" id="volume" min="0" max="100" step="1" value="70"><span id="volume-val">70</span></div>
+      </div>
+      <div class="setting-row danger-row">
+        <div><b>擦除回响</b><span>清除全部进度：碎片、铭刻、图鉴</span></div>
+        <button class="btn btn-ghost btn-small" data-action="reset-save">重置存档</button>
+      </div>
+      <p class="hint">提示：竖屏与横屏会自动重排；图鉴只能在战斗外查看，战斗中请凭记忆绘制符阵。</p>
+    </div>
+  </section>
+
+  <!-- ============================ MAP ============================ -->
+  <section class="screen map-screen" id="screen-map">
+    <header class="topbar">
+      <div class="top-left">
+        <button class="icon-btn ghost" data-action="abandon-run" aria-label="结束本局"><svg class="icon"><use href="#i-home"/></svg></button>
+        <div class="floor-pill">第 <b data-bind="floor">1</b> 层</div>
+      </div>
+      <div class="top-right">
+        <div class="gold-pill"><svg class="icon"><use href="#i-coin"/></svg><span data-bind="gold">0</span></div>
+        <button class="icon-btn ghost" data-action="codex" aria-label="图鉴"><svg class="icon"><use href="#i-book"/></svg></button>
+        <button class="icon-btn ghost" data-action="settings" aria-label="设置"><svg class="icon"><use href="#i-gear"/></svg></button>
+      </div>
+    </header>
+    <div class="map-wrap">
+      <div class="map-head">
+        <span class="kicker">THE ECHO PATH</span>
+        <h2>回响之路</h2>
+        <p id="map-sub">选择下一处落脚点。每一次选择，都会改变回响的形状。</p>
+      </div>
+      <div class="map-graph-wrap" id="map-graph-wrap"><div class="map-graph" id="map-graph"></div></div>
+      <div class="run-strip" id="run-strip"></div>
+      <div class="map-build" id="map-build"></div>
+    </div>
+  </section>
+
+  <!-- ============================ BATTLE ============================ -->
+  <section class="screen battle-screen" id="screen-battle">
+    <canvas id="fx-canvas" aria-hidden="true"></canvas>
+    <header class="topbar battle-top">
+      <div class="top-left">
+        <button class="icon-btn ghost" data-action="battle-menu" aria-label="战斗菜单"><svg class="icon"><use href="#i-home"/></svg></button>
+        <div class="floor-pill" id="battle-floor-pill">第 <b data-bind="floor">1</b> 层</div>
+      </div>
+      <div class="top-right">
+        <div class="gold-pill"><svg class="icon"><use href="#i-coin"/></svg><span data-bind="gold">0</span></div>
+      </div>
+    </header>
+
+    <div class="enemy-zone">
+      <div class="intent-wrap">
+        <div class="intent-bubble" id="intent-bubble"></div>
+      </div>
+      <div class="enemy-meta">
+        <span class="enemy-name" id="enemy-name">腐化史莱姆</span>
+        <span class="enemy-en" id="enemy-en">CORRUPTED SLIME</span>
+        <button class="info-btn" data-action="enemy-info">查看</button>
+      </div>
+      <div class="enemy-bar-wrap">
+        <div class="bar enemy-bar"><span class="bar-lag" id="enemy-hp-lag"></span><i id="enemy-hp-fill"></i><b class="bar-shield" id="enemy-shield-fill"></b><em id="enemy-hp-text">70 / 70</em></div>
+        <div class="enemy-shield-chip hidden" id="enemy-shield-chip"><svg class="icon"><use href="#i-shield"/></svg><span>0</span></div>
+      </div>
+      <div class="weakness-row" id="weakness-row"></div>
+      <div class="enemy-stage" id="enemy-stage">
+        <div class="enemy-aura" id="enemy-aura" aria-hidden="true"></div>
+        <img id="enemy-sprite" alt="敌人" draggable="false">
+        <div class="enemy-shadow" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="battle-banner hidden" id="battle-banner"><b></b><span></span></div>
+
+    <div class="player-hud" id="player-hud">
+      <div class="hud-crest"><svg class="icon"><use href="#i-swords"/></svg><button class="hud-info-btn" data-action="player-info">查看</button></div>
+      <div class="hud-bars">
+        <div class="xp-line">
+          <span class="xp-level">LV <b id="player-level">1</b></span>
+          <div class="xp-bar"><i id="xp-fill"></i><em id="xp-text">0 / 4</em></div>
+        </div>
+        <div class="stat-line">
+          <span class="stat-label">HP</span>
+          <div class="bar hp"><span class="bar-lag" id="player-hp-lag"></span><i id="player-hp-fill"></i><b class="bar-shield" id="player-shield-fill"></b><em id="player-hp-text">50 / 50</em></div>
+        </div>
+        <div class="stat-line">
+          <span class="stat-label">MP</span>
+          <div class="bar mp"><span class="bar-lag" id="player-mp-lag"></span><i id="player-mp-fill"></i><em id="player-mp-text">30 / 30</em></div>
+        </div>
+        <div class="hud-chips">
+          <span class="chip stat-chip" title="攻击力：影响物理攻击与攻击魔法">攻击 <b id="player-atk">10</b></span>
+          <span class="chip stat-chip" title="防御力：防御时获得等量护盾，防御魔法按防御力计算">防御 <b id="player-def">5</b></span>
+          <span class="chip shield-chip" id="player-shield-chip"><svg class="icon"><use href="#i-shield"/></svg>盾 <b>0</b></span>
+          <span class="chip status-chip hidden" id="player-status-chip">衰弱 <b>2</b></span>
+          <button class="chip info-chip" data-action="player-info">查看状态</button>
+        </div>
+      </div>
+      <div class="relic-row" id="relic-row"></div>
+    </div>
+
+    <div class="battle-bottom">
+      <div class="ticker" id="log-ticker"><span></span></div>
+      <div class="actionbar" id="actionbar">
+        <button class="action-btn attack" data-action="attack" id="btn-attack">
+          <svg class="icon"><use href="#i-swords"/></svg><span>攻击</span><small>A</small>
+        </button>
+        <button class="action-btn defend" data-action="defend" id="btn-defend">
+          <svg class="icon"><use href="#i-shield"/></svg><span>防御</span><small>D</small>
+        </button>
+        <button class="action-btn magic" data-action="magic" id="btn-magic">
+          <svg class="icon"><use href="#i-magic"/></svg><span>魔法</span><small>M</small>
+        </button>
+      </div>
+      <div class="attack-menu hidden" id="attack-menu"></div>
+    </div>
+
+    <div id="damage-layer" class="damage-layer" aria-hidden="true"></div>
+    <div class="turn-vignette" id="turn-vignette" aria-hidden="true"></div>
+    <div id="low-hp-vignette" aria-hidden="true"></div>
+  </section>
+
+  <!-- ============================ REWARD ============================ -->
+  <section class="screen sheet-screen reward-screen" id="screen-reward">
+    <header class="sheet-head">
+      <div class="sheet-title"><span class="kicker">SPOILS</span><h2>战利品</h2></div>
+      <div class="gold-pill"><svg class="icon"><use href="#i-coin"/></svg><span data-bind="gold">0</span></div>
+    </header>
+    <div class="sheet-body reward-body">
+      <p class="lede">回响凝成了三件东西。<b>只能带走一件。</b></p>
+      <div class="reward-gold" id="reward-gold">+0 金币</div>
+      <div class="card-row" id="reward-cards"></div>
+      <div class="sheet-footer">
+        <button class="btn btn-ghost" data-action="skip-reward">放弃战利品，换取 15 回响碎片</button>
+        <button class="btn btn-primary" data-action="take-reward" id="take-reward" disabled>带走它</button>
+      </div>
+      <p class="sheet-quote">「带走的越多，回响越重。」</p>
+    </div>
+  </section>
+
+  <!-- ============================ SHOP ============================ -->
+  <section class="screen sheet-screen shop-screen" id="screen-shop">
+    <header class="sheet-head">
+      <div class="sheet-title"><span class="kicker">BLACK MARKET</span><h2>黑市</h2></div>
+      <div class="gold-pill"><svg class="icon"><use href="#i-coin"/></svg><span data-bind="gold">0</span></div>
+    </header>
+    <div class="sheet-body">
+      <p class="lede" id="shop-lede">「命和钱，你总得留下一样。」——兜帽下的商人</p>
+      <div class="shop-list" id="shop-items"></div>
+      <div class="sheet-footer">
+        <button class="btn btn-ghost" data-action="refresh-shop" id="refresh-shop">刷新商品</button>
+        <button class="btn btn-primary" data-action="leave-shop">离开黑市</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ REST ============================ -->
+  <section class="screen sheet-screen rest-screen" id="screen-rest">
+    <header class="sheet-head">
+      <div class="sheet-title"><span class="kicker">CAMPFIRE</span><h2>营火</h2></div>
+      <div class="floor-pill">第 <b data-bind="floor">1</b> 层</div>
+    </header>
+    <div class="sheet-body rest-body">
+      <div class="campfire-art" aria-hidden="true"><div class="flame"></div><div class="logs"></div><div class="sparks"></div></div>
+      <p class="lede">火焰很小，但足以撑过今晚。你要如何度过这段时间？</p>
+      <div class="rest-options" id="rest-options">
+        <button class="rest-option" data-rest="sleep">
+          <svg class="icon"><use href="#i-heart"/></svg>
+          <b>合眼歇息</b><span>恢复 40% 最大生命与 50% 最大魔力</span>
+        </button>
+        <button class="rest-option" data-rest="whet">
+          <svg class="icon"><use href="#i-blade"/></svg>
+          <b>擦拭刀刃</b><span>本局攻击力永久 +1</span>
+        </button>
+        <button class="rest-option" data-rest="repair">
+          <svg class="icon"><use href="#i-shield"/></svg>
+          <b>维修铠甲</b><span>本局防御力永久 +1</span>
+        </button>
+      </div>
+      <div class="rest-result hidden" id="rest-result">
+        <p></p>
+        <button class="btn btn-primary" data-action="leave-rest">继续前进</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CHEST ============================ -->
+  <section class="screen sheet-screen chest-screen" id="screen-chest">
+    <header class="sheet-head">
+      <div class="sheet-title"><span class="kicker">TREASURE</span><h2>尘封的箱柜</h2></div>
+      <div class="floor-pill">第 <b data-bind="floor">1</b> 层</div>
+    </header>
+    <div class="sheet-body chest-body">
+      <div class="chest-art" id="chest-art" aria-hidden="true">
+        <div class="chest-lid"></div><div class="chest-box"></div><div class="chest-glow"></div>
+      </div>
+      <p class="lede" id="chest-lede">锁扣一碰就碎。里面似乎还有东西。</p>
+      <div class="loot-list hidden" id="loot-list"></div>
+      <div class="sheet-footer">
+        <button class="btn btn-primary" data-action="open-chest" id="open-chest-btn">打开宝箱</button>
+        <button class="btn btn-primary hidden" data-action="leave-chest" id="leave-chest-btn">收下，继续前进</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ END ============================ -->
+  <section class="screen sheet-screen end-screen" id="screen-end">
+    <div class="end-body">
+      <div class="end-mark" id="end-mark"><svg class="icon"><use href="#i-skull"/></svg></div>
+      <span class="kicker" id="end-kicker">RUN ENDED</span>
+      <h2 id="end-title">回响断裂</h2>
+      <p id="end-copy">你的名字没有留在地牢里，只有刃上的缺口记得你来过。</p>
+      <div class="end-stats" id="end-stats"></div>
+      <div class="end-shards"><svg class="icon"><use href="#i-shard"/></svg><b id="end-shards">0</b><span>回响碎片已铭刻</span></div>
+      <div class="sheet-footer">
+        <button class="btn btn-primary" data-action="start-run">再次启程</button>
+        <button class="btn" data-action="go-title">返回标题</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ SPELL OVERLAY ============================ -->
+  <div class="overlay hidden" id="spell-overlay">
+    <div class="spell-panel">
+      <header class="spell-head">
+        <div>
+          <span class="kicker">SPELLCASTING</span>
+          <h2>绘制符阵</h2>
+        </div>
+        <div class="spell-head-right">
+          <span class="mp-pill"><svg class="icon"><use href="#i-drop"/></svg><b id="spell-mp">10</b></span>
+          <button class="icon-btn ghost" data-action="close-magic" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button>
+        </div>
+      </header>
+      <div class="spell-layout">
+        <div class="spell-side">
+          <div class="spell-list" id="spell-list"></div>
+          <div class="spell-info" id="spell-info"></div>
+          <button class="btn btn-ghost btn-small" data-action="toggle-reference" id="reference-btn">查看符阵</button>
+          <div class="stroke-indicator" id="stroke-indicator">已落笔 0</div>
+        </div>
+        <div class="board-wrap">
+          <canvas id="spell-board" width="640" height="640"></canvas>
+          <div class="board-hint" id="board-hint">按住滑过光点绘制一笔；抬起后可继续下一笔</div>
+          <div class="board-result" id="board-result"></div>
+          <footer class="spell-foot">
+            <button class="btn btn-ghost" data-action="undo-stroke" id="undo-btn" disabled>返回上笔</button>
+            <button class="btn btn-ghost" data-action="clear-spell">清空符阵</button>
+            <button class="btn btn-ghost" data-action="confirm-stroke" id="confirm-stroke-btn" disabled>确定该笔</button>
+            <button class="btn btn-primary" data-action="cast-spell" id="cast-btn" disabled>施放</button>
+          </footer>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================ SPELL MEMORY ============================ -->
+  <div class="overlay hidden" id="learn-overlay">
+    <div class="learn-panel" id="learn-panel">
+      <span class="kicker">A NEW ECHO</span>
+      <h2>记住这道符</h2>
+      <canvas id="learn-canvas" width="480" height="480"></canvas>
+      <h3 id="learn-name"></h3>
+      <p id="learn-desc"></p>
+      <p class="hint">符阵的形状就是咒语本身。战斗中，它不会替你画。</p>
+      <button class="btn btn-primary" data-action="close-learn">记下了</button>
+    </div>
+  </div>
+
+  <!-- ============================ LEVEL UP ============================ -->
+  <div class="overlay hidden" id="levelup-overlay">
+    <div class="levelup-panel">
+      <span class="kicker">LEVEL UP</span>
+      <h2 id="levelup-title">等级提升</h2>
+      <p id="levelup-lede">选择一项属性，或放弃属性学习魔法。</p>
+      <div class="card-row levelup-cards" id="levelup-cards"></div>
+      <div class="levelup-foot">
+        <button class="btn btn-ghost" data-action="levelup-spells" id="levelup-spell-btn">改为学习魔法（三选一）</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================ UNKNOWN EVENT ============================ -->
+  <div class="overlay hidden" id="event-overlay">
+    <div class="event-panel">
+      <span class="kicker">UNKNOWN SIGNAL</span>
+      <h2 id="event-title">未知事件</h2>
+      <p id="event-desc"></p>
+      <div class="event-result hidden" id="event-result"></div>
+      <div class="event-actions">
+        <button class="btn btn-primary" data-action="event-join" id="event-join">参与</button>
+        <button class="btn btn-ghost" data-action="event-skip" id="event-skip">跳过</button>
+        <button class="btn btn-primary hidden" data-action="event-continue" id="event-continue">继续</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================ STARTER SPELLS ============================ -->
+  <div class="overlay hidden" id="starter-overlay">
+    <div class="starter-panel">
+      <span class="kicker">FIRST ECHO</span>
+      <h2>选择两道初始魔法</h2>
+      <p>从五道基础符阵中选出两道。它们会成为你这趟旅程最初的武器。</p>
+      <div class="starter-grid" id="starter-grid"></div>
+      <button class="btn btn-primary" data-action="starter-confirm" id="starter-confirm" disabled>确认（0 / 2）</button>
+    </div>
+  </div>
+
+  <!-- ============================ SCHOOL SELECT ============================ -->
+  <div class="overlay hidden" id="school-overlay">
+    <div class="starter-panel">
+      <span class="kicker">SCHOOL</span>
+      <h2>选择流派</h2>
+      <p>流派会以一个特殊道具的形式陪伴整局。选择后，再从五道基础魔法中选择初始魔法。</p>
+      <div class="starter-grid school-grid" id="school-grid"></div>
+      <button class="btn btn-primary" data-action="school-confirm" id="school-confirm" disabled>确认流派</button>
+    </div>
+  </div>
+
+  <!-- ============================ DETAIL INFO ============================ -->
+  <div class="overlay hidden" id="detail-overlay">
+    <div class="detail-panel">
+      <header class="detail-head">
+        <div><span class="kicker" id="detail-kicker">DETAIL</span><h2 id="detail-title">详情</h2></div>
+        <button class="icon-btn ghost" data-action="close-detail" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button>
+      </header>
+      <div class="detail-body" id="detail-body"></div>
+    </div>
+  </div>
+
+  <!-- ============================ UPDATE NOTES ============================ -->
+  <div class="overlay hidden" id="notes-overlay">
+    <div class="notes-panel">
+      <header class="detail-head">
+        <div><span class="kicker">PATCH NOTES</span><h2>更新说明</h2></div>
+        <button class="icon-btn ghost" data-action="close-notes" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button>
+      </header>
+      <div class="notes-body" id="notes-body"></div>
+    </div>
+  </div>
+
+  <!-- ============================ MODAL / TOAST ============================ -->
+  <div class="modal hidden" id="modal">
+    <div class="modal-box">
+      <h3 id="modal-title">标题</h3>
+      <p id="modal-text">内容</p>
+      <div class="modal-actions" id="modal-actions"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+</div>
+
+<script src="js/sprites.js"></script>
+<script src="js/monster_sprites.js"></script>
+<script src="js/test_sprite.js"></script>
+<script src="js/core.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/pixelfx.bundle.js"></script>
+<script src="js/pixelfx_damage.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

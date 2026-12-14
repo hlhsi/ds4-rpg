@@ -1,0 +1,14 @@
+{
+  "name": "pixel-blade-echo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pixel Blade: Echo - first-person turn-based pixel roguelike; pixelfx powers enemy damage numbers",
+  "scripts": {
+    "serve": "python -m http.server 8080",
+    "bundle:fx": "node tools/bundle_pixelfx.mjs",
+    "build": "python tools/build_single.py"
+  },
+  "dependencies": {
+    "pixelfx": "github:bayshier/pixelfx-zh"
+  }
+}
