@@ -1,14 +1,23 @@
 {
-  "name": "pixel-blade-echo",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Pixel Blade: Echo - first-person turn-based pixel roguelike; pixelfx powers enemy damage numbers",
-  "scripts": {
-    "serve": "python -m http.server 8080",
-    "bundle:fx": "node tools/bundle_pixelfx.mjs",
-    "build": "python tools/build_single.py"
+  "name": "pixelfx",
+  "version": "0.3.0",
+  "description": "Code-driven pixel art effects and animations, and a Claude Code skill to make your own.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
   },
-  "dependencies": {
-    "pixelfx": "github:bayshier/pixelfx-zh"
+  "exports": {
+    ".": "./src/core/index.js",
+    "./fx/*": "./src/fx/*.js",
+    "./core/*": "./src/core/*.js"
+  },
+  "scripts": {
+    "render": "node tools/render.mjs",
+    "check": "node tools/check.mjs",
+    "gallery": "node tools/serve.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.10"
   }
 }

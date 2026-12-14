@@ -1,424 +1,205 @@
-# 像素魔刃：回响
-### PIXEL BLADE : ECHO
+<p align="center">
+  <img src="docs/readme/montage.gif" width="800" alt="A grid of pixel art effects playing at once: a campfire, a burning skull, a waterfall, a plasma ball, a portal, a tornado and more.">
+</p>
 
-第一人称回合制 Roguelike · 像素地牢 · 手绘符阵
+# pixelfx.
 
-> 剑刃只能切开血肉，唯有回响，能切开命运。
+<p align="center"><a href="README.zh.md">📘 简体中文版说明</a></p>
 
-![标题画面](preview/title.png)
+**<!-- count -->244<!-- /count --> pixel art effects and animations, every one a small piece of code.** Fire,
+explosions, magic, weather, UI, pickups, critters and more. Play them live, recolor and mirror them, drop them into
+a browser game, or export sprite sheets for any engine. Plus a Claude Code skill that makes new ones the way a
+picky pixel artist would: draft, render, look, refine.
 
-![战斗](preview/battle.png)
-![开局五选二魔法](preview/starter.png)
-![流派特殊道具选择](preview/school.png)
-![战斗奖励与金币](preview/reward.png)
-![精英回响道具三选一](preview/elite-reward.png)
-![敌人查看面板](preview/enemyinfo.png)
-![第一幕怪物合集](preview/monsters.png)
-![战斗暂停](preview/pause.png)
-![更新说明](preview/notes.png)
-![敌方 Pixelfx 扣血数字](preview/damage-number.png)
-![HP/MP 双层延迟追赶条](preview/hud-bar.png)
-![低血量心跳闪烁](preview/low-hp.png)
-![竖屏战斗](preview/battle-portrait.png)
-![绘制符阵](preview/spell-portrait.png)
-![符阵信息与按钮](preview/spell-ui.png)
-![17 层三路线地图](preview/map.png)
-![未知事件](preview/event.png)
-![商店的 3 道具 + 3 魔法](preview/shop.png)
-![魔法图鉴与分类筛选](preview/codex.png)
-![怪物图鉴](preview/codex-monster.png)
-![道具图鉴与三级筛选](preview/codex-item.png)
-![词条图鉴](preview/codex-term.png)
-![回响圣坛](preview/shrine.png)
-![营火三选项](preview/rest.png)
-![Boss回响道具](preview/boss-reward.png)
-![特效测试](preview/test.png)
-![测试关卡突进](preview/test-lunge.png)
-![升级三选一](preview/levelup.png)
-![测试关卡全魔法查看](preview/test-spells.png)
+Every effect that involves a character is **acted out**: he winds up, lets go, freezes on contact and recovers, and a
+target takes the hit. Twelve whole moves chain the effects into attacks from wind-up to recovery.
 
-## 立即游玩
+**[open the gallery](https://patch-gg.github.io/pixelfx/)** · [catalog](docs/CATALOG.md) · [acting](#acting) ·
+[the skill](#the-skill) · [make your own](#make-your-own) · [how it works](#how-it-works)
 
-**方式一：直接双击**
+The method is [Hugo Duprez](https://x.com/HugoDuprez)'s, from [How to make (good) pixel art effects with
+Claude](https://www.spritefusion.com/blog/how-to-make-good-pixel-art-effects-with-claude): code is clay, trust your
+eyes, feed your references. His [open-source effects](https://www.spritefusion.com/pixel-art-vfx) at Sprite Fusion
+set the bar, and `src/core/sim.js` and the effects that say so at the top adapt his code. This repo is our take on
+the idea at library scale, with a skill to keep going.
 
-双击根目录的 `play.cmd`，或直接打开单文件版 `dist/pixel-blade-echo.html`（也可打开 `index.html`）。游戏不依赖外部图片、字体或音频文件，断网也能玩。
+## what's in it.
 
-**方式二：本地服务器**
+<!-- catalog -->
+| category | effects | some of them |
+|---|---|---|
+| **moves** | 12 | arrow shot, dash strike, earth stomp, fireball throw, ground pound, holy smite… |
+| **fire** | 12 | brazier, campfire, candle, fire breath, fire ring, fire tornado… |
+| **explosions** | 12 | barrel explosion, big explosion, cartoon pow, dirt explosion, firework burst, firework rocket… |
+| **water** | 12 | bubbles, drip, fountain, geyser, rain splash, ripples… |
+| **ice** | 10 | blizzard vortex, freeze, frost breath, frost nova, ice crystal, ice lance… |
+| **lightning** | 11 | ball lightning, chain lightning, charge up, electrified, lightning strike, plasma ball… |
+| **sci-fi** | 12 | emp blast, energy core, force field, glitch, hologram, jetpack… |
+| **melee** | 12 | claw swipe, dagger flurry, double slash, hammer smash, heavy cleave, scythe reap… |
+| **impacts** | 11 | blunt hit, bullet impact, critical hit, ground slam, heavy landing, hit flash… |
+| **projectiles** | 13 | arrow, bullet tracer, cannon shot, energy disc, signal flare, homing missile… |
+| **spawn & death** | 10 | coin drop, disintegrate, dissolve burn, egg hatch, poof, respawn beam… |
+| **arcane** | 12 | arcane beam, arcane missiles, arcane orb, blink in, blink out, magic circle cast… |
+| **holy** | 10 | blessing, divine shield, feather burst, halo, heal, healing ring… |
+| **shadow** | 12 | black hole, curse, dark explosion, eclipse, grasping hands, hex sigil… |
+| **status** | 13 | bleeding, burning, charmed, confused, cursed, frozen… |
+| **nature** | 13 | acid splash, boulder, earth spike, healing bloom, leaf storm, poison cloud… |
+| **weather** | 12 | aurora, blizzard, cherry blossoms, clouds, falling leaves, fireflies… |
+| **ui** | 12 | achievement, coin collect, combo counter, confetti, countdown, crit number… |
+| **pickups** | 11 | chest open, coin spin, collect burst, crystal shard, gem spin, heart pickup… |
+| **transitions** | 10 | blinds, burn away, crt off, diamond wipe, glitch wipe, iris… |
+| **critters** | 12 | bat, bird, butterfly, eyeball, fish school, flying skull… |
+<!-- /catalog -->
+
+Every effect is a file in `src/fx/<category>/<name>.js`. The [catalog](docs/CATALOG.md) lists them all.
+
+## use one.
+
+**In a browser game** (canvas, Phaser, PixiJS, Kaplay, three.js), use the code. No dependencies.
+
+```js
+import { createFrame, clearFrame, createFx, composite } from "pixelfx";
+import * as frostNova from "pixelfx/fx/ice/frost-nova";
+
+const frame = createFrame(320, 180);                   // your game's pixel resolution
+const img = new ImageData(320, 180);
+const fx = createFx(frostNova, { x: 160, y: 140 });   // also: flip, angle, seed, palette, light...
+
+function tick(dt) {
+  fx.update(dt);
+  clearFrame(frame);
+  fx.draw(frame, "back");                              // behind characters
+  drawCharacters();
+  fx.draw(frame, "front");
+  composite(frame, img.data, backgroundColor);         // color, then light added on top
+  ctx.putImageData(img, 0, 0);                         // scale up with image-rendering: pixelated
+}
+```
+
+Install from GitHub with `npm i github:patch-gg/pixelfx`, or copy `src/core` and the effects you want.
+
+**In any engine** (Godot, Unity, GameMaker, Defold, LÖVE, Bevy), use sprite sheets:
 
 ```bash
-python -m http.server 8080
-# 浏览器打开 http://localhost:8080/
+node tools/render.mjs ice/frost-nova --sheet
 ```
 
-推荐使用最新版 Chrome / Edge / Safari。手机浏览器支持横竖屏自动重排。
-
-## 操作
-
-| 操作 | 鼠标 / 触屏 | 键盘 |
-| --- | --- | --- |
-| 打开斩击菜单 | 点击「攻击」 | `A` |
-| 五种斩击 | 点击斩击按钮 | `1`–`5` |
-| 防御 | 点击「防御」 | `D` |
-| 魔法 | 点击「魔法」 | `M` |
-| 绘制符阵 | 按住并滑过 4×4 光点，可分成多笔 | 鼠标拖拽 / 手指滑动 |
-| 确定当前笔画 | 点击「确定该笔」 | — |
-| 撤销笔画 | 点击「返回上笔」 | — |
-| 关闭弹层 | 点击 × | `Esc` |
-
-设置中可调整**屏幕震动**与**音量**。符阵不存在容错偏移，必须与预设完全一致。
-
-## 核心循环
-
-```
-选择路线 → 遭遇战 → 观察意图 / 试探弱点 → 斩击或画符 → 击破 → 三选一战利品 → 下一层
-                     ↑                                      ↓
-                  死亡回城 ←──────── 回响碎片 / 永久铭刻 ←────┘
-```
-
-第一幕共 **17 层**，每层有 **3 条路线**，可在相邻路线之间分支前进：
-
-- 第 1 层固定为**战斗**。
-- 第 7 层固定为**精英**。
-- 第 8 层固定为**魔法学习**：随机学习一道魔法，不再额外恢复生命或魔力。
-- 第 16 层固定为**营火**。
-- 第 17 层固定为 **Boss**。
-- 其余节点按权重生成：战斗 53%、未知事件 22%、营火 12%、精英 8%、商店 5%。
-- 前 5 层不会出现精英或营火；第 15 层不会是营火；同一条路线不会连续出现营火、精英或商店。
-- 营火之间至少间隔超过 2 个节点；进入营火后，下一步只能沿当前路线前进，不能向两侧分叉。
-
-战斗金币：普通 **10–20**，精英 **25–35**，Boss **95–105**。
-
-### 未知事件
-
-未知事件节点会先询问是否参与，跳过则直接前进。事件池中：营火 8%、商人 8%、战斗 10%、获得魔法 5%，其余 69% 由 14 个随机事件平分。
-
-| 事件 | 结果 |
-| --- | --- |
-| 精灵之泉（腐臭） | 获得当前等级点经验 |
-| 铁皮宝箱（真宝箱） | 获得随机道具 |
-| 铁皮宝箱（陷阱） | HP -5% |
-| 精灵之泉（诡异） | HP -5% |
-| 以血换力 | 当前/最大生命 -10%，攻击力永久 +2 |
-| 断裂骑士雕像 | 防御力 +1，HP -5 |
-| 地缝金光 | 70%：MP +10、HP +10；30%：HP -15 |
-| 悬浮石板 | 随机学习魔法，MP 上限 -3 |
-| 瑟瑟发抖的学徒 | HP +10、MP +10 |
-| 五色药剂 | 随机获得攻击/MP 上限/HP 上限/防御 +1 |
-| 墙上剑痕 | 攻击力≥15：下场战斗显示弱点；否则 HP -10% |
-| 地上的金币 | 金币 +50 |
-| 竞技场 | 进入精英战斗；胜利后额外一次回响道具三选一 |
-| 流浪美食家 | 消耗 30 金币，最大 HP +5、最大 MP +3 |
-
-扣血事件不会致死，最低保留 1 HP。
-
-### 商店
-
-商店固定刷新 **3 个普通道具 + 3 道魔法**。价格：
-
-| 类型 | 基础价格 | 实际价格 |
-| --- | --- | --- |
-| 道具 | 65–90 | ±5% |
-| 基础魔法 | 100 | ±5% |
-| 高级魔法 | 150 | ±5% |
-| 终极魔法 | 210 | ±5% |
-
-## 战斗
-
-### 五种斩击
-
-左劈、右砍、刺、砍、横斩。每种斩击都是独立的攻击型，敌人有隐藏弱点；命中弱点造成 **1.5 倍伤害**，并累积击破进度。
-
-- **试探**：用不同斩击攻击，攻击菜单会记录「已试」。
-- **击破**：弱点被打满后破碎，敌人的护盾被震碎，并**失衡一回合**。
-- **永久记录**：已击破的弱点图标会一直留在敌人血条下方。
-- **意图**：敌人头顶显示下一手行动与数值，包含攻击、防御、回复、强化、诅咒与吸血。
-
-### 防御与护盾
-
-防御根据盾牌获得护盾，护盾持续到下一次敌方行动结束。血条后方的**灰白色段**表示当前护盾量。部分 Boss 技能会**穿透护盾**，此时只能靠生命、治疗与进攻节奏硬吃。
-
-### 魔法绘制
-
-4×4 光点组成符阵。按住滑过光点绘制**一笔**，抬起后可继续下一笔；交叉的笔画不会清空已完成的部分。
-
-- **确定该笔**：把当前笔画固定下来；开始新一笔时也会自动固定上一笔。
-- **返回上笔**：撤销当前笔画，或移除最后一笔已固定的笔画。
-- 符阵必须与预设**完全一致**（不区分笔画先后与正反方向，但不能缺线或多线）。
-- 成功：释放魔法；失败：扣除魔力、施法失效，并跳过本回合。
-- 新魔法获得时会闪回一次符阵；已学会的符阵收录进「图鉴 → 魔法图鉴」。
-
-开局不再自带治疗：从随机抽出的 **5 道基础魔法**中选择 **2 道**作为初始魔法。若已在回响圣坛购买「流派」，会先选择一个特殊道具，再进行魔法选择；魔法收集者则为 **6 选 3** 并额外获得一个高级魔法。
-
-### 魔法分级与查看限制
-
-- **基础魔法**：治疗、火球、冰锥、雷击、护盾术、汲取、血液转化、横劈、嗜魔。战斗中可无限查看符阵。
-- **高级魔法**：炎爆、圣域、圣愈、三连刺、反击、雷霆万钧、守御之术。战斗中每局每道魔法只能查看符阵 **3 次**。
-- **终极魔法**：陨星、时之沙、裁决、永恒之盾、急冻。战斗中**不能查看符阵**，只能凭记忆绘制。
-- 测试关卡例外：所有魔法阵图都可以查看，不限次数。
-- 图鉴只能在战斗外查看；战斗中打开图鉴会被拒绝。
-- 魔法图鉴按**基础 → 高级 → 终极**排列，并可按**攻击 / 防御 / 状态**筛选。
-- 绘制符阵时，魔法列表同样按三级排序；点击魔法后，具体信息和「查看符阵」按钮都显示在该魔法正下方。
-- 「返回上笔 / 清空符阵 / 确定该笔 / 施放」四个按钮位于法阵下方，不需要滚到面板底部。
-
-### 魔法数值（小数四舍五入）
-
-| 魔法 | 分级 | 分类 | 效果 | MP |
-| --- | --- | --- | --- | --- |
-| 治疗 | 基础 | 状态 | 恢复最大生命 10% + 3 | 12 |
-| 火球 | 基础 | 攻击 | 攻击力 ×200% 伤害 | 15 |
-| 冰锥 | 基础 | 攻击 | 攻击力 ×70% 伤害；敌人攻击 -10%，2 回合 | 10 |
-| 雷击 | 基础 | 攻击 | 攻击力 ×150%；无视护盾 | 15 |
-| 护盾术 | 基础 | 防御 | 防御力 ×200% 护盾 | 8 |
-| 汲取 | 基础 | 攻击 | 攻击力 ×100% 伤害；回复攻击力 ×50% 生命 | 12 |
-| 血液转化 | 基础 | 状态 | 支付 10% 最大生命，获得 10% 最大魔力 | 0 |
-| 横劈 | 基础 | 攻击 | 攻击力 ×150%；按横斩判定弱点 | 12 |
-| 嗜魔 | 基础 | 攻击 | 攻击力 ×100%；击杀永久 +1 最大魔力 | 15 |
-| 炎爆 | 高级 | 攻击 | 攻击力 ×350% 伤害 | 25 |
-| 圣域 | 高级 | 防御 | 防御力 ×350% 护盾 | 16 |
-| 圣愈 | 高级 | 状态 | 每回合回复 15% 最大生命，持续 3 回合；每场一次 | 30 |
-| 三连刺 | 高级 | 攻击 | 三次刺攻击，可触发刺弱点最多 3 次 | 28 |
-| 反击 | 高级 | 状态 | 获得攻击力 10% + 3 反击 | 18 |
-| 雷霆万钧 | 高级 | 攻击 | 攻击力 ×250%；无视护盾 | 22 |
-| 守御之术 | 高级 | 防御 | 10% 最大生命护盾；本场 10% 防御 +1 | 20 |
-| 陨星 | 终极 | 攻击 | 攻击力 ×600% 伤害；无视护盾 | 35 |
-| 时之沙 | 终极 | 状态 | 本回合额外获得 2 次行动 | 30 |
-| 裁决 | 终极 | 攻击 | 攻击力 ×500%；按砍判定弱点 | 35 |
-| 永恒之盾 | 终极 | 状态 | 每回合获得防御力 ×100% 护盾，可叠加 | 30 |
-| 急冻 | 终极 | 状态 | 本场敌人攻击永久 -25%；每场一次 | 35 |
-
-> 最新数值按文档执行：炎爆 25 MP、圣域 16 MP；治疗 12 MP、护盾术 8 MP。
-
-战斗 HUD 会实时显示**攻击力**与**防御力**。防御力就是「防御」获得的护盾值；护盾术按防御力的 200% 计算。
-
-## 内容一览
-
-### 第一幕怪物（11 种 + 测试敌人）
-
-| 怪物 | 分类 | HP | 攻击 | 防御 | 弱点 | 核心机制 |
-| --- | --- | --- | --- | --- | --- | --- |
-| 腐化史莱姆 | 普通 | 32 | 4–6 | 5 | 攻击魔法 | 物理伤害 -2；虚弱魔法 |
-| 骷髅剑士 | 普通 | 52 | 4–6 | 5–7 | 横斩、砍 | 受到「刺」伤害 -50% |
-| 骷髅刺客 | 普通 | 48 | 5–6 | 5–6 | 刺、左劈 | 未命中弱点时 40% MISS；致命背刺无视护盾 |
-| 食尸鬼 | 普通 | 33 | 2–5 | 6–8 | 刺、攻击魔法 | 造成伤害后回复 50%；蜷缩隐藏弱点 |
-| 悲鸣幽魂 | 普通 | 60 | 4–8 | 8–10 | 无 | 灵体 / 实体交替：物理与魔法伤害倍率互换 |
-| 极寒冰灵 | 普通 | 33 | 4–8 | 4–8 | 攻击魔法、砍 | 命中叠加极寒（攻击 -10%、MP -1）；带刺冰盾 |
-| 疯狂咒术师 | 精英 | 80 | 6–8 | 8–10 | 左劈、刺 | 魔法伤害减半；画符失败额外 -4 MP；禁魔 |
-| 石像鬼 | 精英 | 92 | 6–8 | 5–8 | 左劈（4 次） | 石化 2 回合，物理减半；苏醒后攻击 +3；首爪 12 点 |
-| 地牢看守者 | 精英 | 80 | 5–9 | 4–6 | 攻击魔法、右砍 | 每回合回 2 护盾；蓄力后攻击 ×2；机械维修 |
-| 熔岩巨像 | Boss | 100 | 7–12 | 8–12 | 刺（3 次） | 2 点反伤；12 点带刺护盾；弱点可刷新 2 次 |
-| 骷髅王 | Boss | 100 | 6–9 | 7–10 | 攻击魔法、砍 | 每回合回 5%；半血攻击 +3；骨祭 |
-
-另有独立的 500 HP「重装骑士（测试）」用于特效测试。测试关卡的受击、攻击与技能光效同样作用于上述怪物。
-
-行动逻辑：
-
-- **均衡**：把「攻击 / 防御 / 技能 / 回血」四类行动打乱后轮换，并避免连续使用同一类；某类不可用时跳过。
-- **倾向攻击**：攻击权重更高，偶尔穿插技能、防御或回血。
-- **防御优先**：优先防御/技能，再考虑攻击与回血。
-- **满血时不会选择回血行动或回血技能**。
-- 普通战斗从全部 6 种普通怪物中随机抽取，不再按楼层固定刷同一种怪。
-
-**魔法 21 道**：9 道基础魔法 + 7 道高级魔法 + 5 道终极魔法。每道都有独立的符阵、颜色与战术定位。
-
-### 道具
-
-旧遗物与精华已全部移除，替换为 **75 件道具**：
-
-- **普通级别 42 件**：巨盾、磨刀石、攻击精华、吸血之牙、吸魔之刃、扩容生命/魔力、稳固、空白卷轴、可视之眼、潘多拉魔盒、破旧的重剑、战术目镜、狂乱之刃、处决者之斧、五重奏护符、横刀、斩马、地狱契约、醉酒等。
-- **回响级别 23 件**：冥想念珠、生命宝珠、生命/魔力之玉、锋锐之意、不破之盾、传世之秘、魔眼、轻身之羽、不死之火、护世大盾、魔力盾、荆棘之刃、传世财宝、虚弱魔石、破盾魔术、反击术、碎片护甲、不灭的微光盾、破甲刺剑、弱点猎手徽章、时间怀表、魔力共鸣。
-- **特殊级别 10 件**：只能通过「流派」获得，包括自我挑战、均衡流派、剑术大师、亲魔体质、奥术使者、龙血大盾、挑战者、血嗜者、变态发育、魔法收集者。
-
-规则：
-
-- 普通道具只从普通战斗奖励、商店、普通事件中出现。
-- **回响道具只从精英与 Boss 的三选一奖励中出现**。
-- 特殊道具只能通过流派选择获得。
-- 道具默认唯一；扩容生命、扩容魔力、一小堆金币、可视之眼、造物碎片、传世之秘、传世财宝可重复获得。
-- 道具图鉴按 **普通 → 回响 → 特殊** 排序，并提供三级筛选。
-
-### 永久成长：回响圣坛
-
-原有多级铭刻已删除，改为 5 项单次铭刻：
-
-| 铭刻 | 花费 | 效果 |
-| --- | --- | --- |
-| 刃之铭刻 | 200 | 攻击力 +1 |
-| 血之铭刻 | 150 | 最大生命 +5 |
-| 魔之铭刻 | 150 | 最大魔力 +5 |
-| 守之铭刻 | 200 | 防御力 +1 |
-| 流派 | 100 | 开局可选择特殊道具流派 |
-
-开局基础攻击力改为 **6**，基础每回合回魔改为 **0**，回魔主要来自道具效果。
-
-**图鉴**：分为魔法图鉴、怪物图鉴、道具图鉴三栏，只能在战斗外查看。
-
-- 怪物图鉴会在遭遇后记录；弱点必须用对应斩击命中过才会显示；技能在敌人使用后归档。
-- 道具图鉴记录获得过的道具，并按普通/回响/特殊筛选。
-- 新增**词条图鉴**，目前包含以下 9 条：
-  - 虚弱：一层使攻击力 -10%。
-  - 反伤：玩家每次物理攻击命中时，自身受到反伤点伤害。
-  - 混乱：只能使用攻击和防御；点击攻击会自动触发一种物理攻击。
-  - 带刺护盾：护盾存在时物理攻击反伤，最多反弹护盾值。
-  - 禁魔：无法使用魔法。
-  - 永固：护盾在回合结束后不消失，直到被打破。
-  - 极寒：一层使攻击力 -10%、MP -1。
-  - 碎甲：获得的护盾值减少碎甲点数。
-  - 盲目：下一场战斗无法查看敌人机制。
-- 最佳层数、通关次数与图鉴进度会持久保存。
-
-## 临时存档与查看
-
-- 每通过一层自动把当前局写入 `localStorage` 的临时存档。
-- 战斗菜单增加「回到主页面」：暂停时保存当前战斗状态，标题页出现「继续游戏」。
-- 继续游戏会恢复到暂停时的地图层或战斗；重新开始会清除临时存档。
-- 战斗中敌人名字旁有「查看」：只显示**怪物分类、怪物名称、怪物介绍、怪物机制**；HP、攻击、防御、当前状态、弱点与技能均隐藏。
-- 我方 HUD 有「查看状态」：显示生命、魔力、攻击、防御、道具、已学魔法与身上效果。
-- 标题页新增「更新说明」，按时间倒序排列，最新 12.10 位于最上方。
-
-## 营火
-
-营火提供三个选项：
-
-- 合眼休息：恢复 40% 最大生命与 50% 最大魔力。
-- 擦拭刀刃：本局攻击力永久 +1。
-- 维修铠甲：本局防御力永久 +1。
-
-## 战斗奖励与黑市
-
-- 普通战斗奖励三选一：每个位置 **90% 普通道具 / 10% 魔法**；最多只会出现一道魔法，魔法分级概率与升级学习相同。
-- **精英与 Boss 的奖励三选一全部为回响级别道具**。
-- 奖励页会显示本场获得的 **金币数量**。
-- 竞技场事件胜利后，额外再进行一次回响道具三选一。
-- 黑市固定 **3 道具 + 3 魔法**，新增刷新按钮，费用依次为 **20 / 50 / 100** 金币。
-- 怪物使用技能时显示深红范围光；使用回血时显示淡绿光。
-
-## 局内等级与经验
-
-- 每局从 **LV1** 开始，升级所需经验为 **3 + 当前等级**（LV1→2 需要 4，LV2→3 需要 5，以此类推）。
-- 击败普通敌人 +1 经验，精英 +3，Boss +5。
-- 每次升级从 **生命上限 +5 / 攻击力 +1 / 魔力上限 +3** 中选择一项；剑术大师会把魔力选项变为 +1，亲魔体质变为 +5。
-- 每升到 5 的倍数（5、10、15…），额外获得 **1 点防御力**。
-- 每升到 4 的倍数（4、8、12…），可以放弃属性奖励，改为从三道魔法中学习一道。
-- 学习魔法的等级概率：
-  - 基础：`74 - 1.5 × 等级`%
-  - 高级：`26 + 0.75 × 等级`%
-  - 终极：`0.75 × 等级`%
-  - 28 级后固定为基础 32%、高级 47%、终极 21%。
-
-经验槽位于战斗 HUD 的血条上方，橙色显示，宽度比 HP/MP 条略宽。
-
-## 新增魔法机制
-
-- **圣愈**：每回合回复 15% 最大生命，持续 3 回合；每场战斗一次。
-- **时之沙**：本回合额外获得 2 次行动。
-- **血液转化**：支付 10% 最大生命，获得 10% 最大魔力。
-- **三连刺**：三次刺攻击，可逐次触发刺弱点，最多 3 次。
-- **反击**：获得攻击力 10% + 3 点反击；敌人攻击时受到等量伤害。
-- **横劈 / 裁决**：分别按横斩 / 砍判定，可触发对应弱点，弱点伤害为 150%。
-- **雷霆万钧**：攻击力 ×250%，无视护盾。
-- **守御之术**：获得 10% 最大生命护盾，本场临时防御 +10% +1。
-- **永恒之盾**：每回合获得防御力 ×100% 护盾，多次使用可叠加。
-- **急冻**：本场敌人攻击永久 -25%，每场一次。
-- **嗜魔**：击杀敌人时永久 +1 最大魔力。
-
-## 测试关卡与打击演出
-
-标题页的「特效测试」会直接进入 500 HP、攻击 **20**、防御 **20** 的重装骑士测试战，玩家拥有全部 21 道魔法、更高的生命/魔力与 **20 防御力**，用来验证全体通用的打击效果。测试怪物使用修改文档中提供的立绘（`assets/test_knight.png`），并严格按「攻击 → 攻击 → 防御」循环行动；测试关卡内所有符阵均可无限查看。
-
-- 命中瞬间 0.05–0.1 秒的**画面停顿**。
-- 普通命中材质瞬间**纯白**，弱点命中瞬间**亮红**，随后快速恢复原色。
-- 受击时怪物**向上/向画面深处后退**约 14–16px 并缩小，再滑回原位。
-- 怪物攻击时在 0.2 秒内放大至 **1.25 倍**并压向屏幕，随后收招；整套动作比原先加快约 10%（0.5 秒）。
-- 敌方攻击触发更强的**屏幕震动**；测试关卡中即使攻击被护盾完全吸收，攻击结束后也会抖动。
-- **敌方扣血数字使用 `pixelfx` 的 `damage-number` 特效**：由 `createFrame` / `createFx` / `composite` 驱动，固定在敌人右侧，数字已略微缩小。
-- **我方不显示扣血数字与受击红屏**，只保留 HP 条变化与敌方攻击的屏幕震动。
-
-## HP / MP 双层条
-
-已移除原来的 `health-bar-hit` 扣血/扣蓝条特效，改为自研双层条：
-
-- HP：上层**深红色**，下层**白色**；MP：上层**蓝色**，下层**淡蓝色**。
-- 扣血/耗蓝：上层立即下降，下层停留 **0.3 秒**，再用 **0.5 秒匀速**追上去。
-- 回血/回蓝：下层立即上升，上层停留 **0.3 秒**，再用 **0.5 秒匀速**追上去。
-- 护盾接在血条后，使用**灰白色**段；获得护盾时在 **0.5 秒内匀速增长**完成。
-- 刻度按当前最大值绘制：HP 每 **10 点**一格，MP 每 **5 点**一格。
-- 自身生命低于 **15%** 时，屏幕四周出现轻微的红色心跳闪烁。
-
-## 与策划书的对应与调整
-
-以下内容严格沿用策划书：
-
-- 第一人称回合制、敌方意图预告、五种物理斩击、4×4 魔法板、开局五选二基础魔法。
-- 弱点 1.5 倍伤害、按怪物弱点需求命中击破、击破后敌人失衡一回合、弱点图标永久显示。
-- 三选一战利品、17 层三路线地图（战斗 / 未知事件 / 营火 / 精英 / 商店 / 魔法学习 / Boss）、死亡保留部分永久内容。
-- 横竖屏适配、屏幕震动开关、音量设置。
-
-以下为支撑 17 层一局保留的扩展：
-
-| 项目 | 原策划书 | 实现 | 原因 |
-| --- | --- | --- | --- |
-| 初始敌人 | 重装骑士 HP100 / ATK2 | 腐化史莱姆 HP32 / ATK4–6 | 教学关使用第一幕普通怪 |
-| 精英 / Boss | 未细化 | 3 种精英 + 2 种 Boss，含石化、蓄力、半血狂暴等机制 | 构成爬塔节奏中的强度台阶 |
-| 敌人数量 | 1 种 | 11 种 + 1 个测试敌人 | 支撑 17 层地图与机制组合 |
-| 道具 | 提到后续扩展 | 75 件道具，普通/回响/特殊三级 | 让每局构筑有差异 |
-| 防御 | 按盾牌给护盾 | 防御力 ×100%，巨盾/护世大盾等可提升防御，部分怪物有带刺护盾/穿透攻击 | 让防御与护盾流存在，同时保留反制 |
-
-平衡基准来自 `tests/balance.js` 的启发式自动模拟（近上限操作，不代表真实玩家胜率）：普通战约 5–7 回合，精英约 9–11 回合，Boss 约 10–16 回合。
-
-## 工程结构
-
-```
-index.html                 入口
-css/style.css              全部 UI、响应式与动画
-js/core.js                 纯规则：战斗、弱点、AI、画符匹配、地图、奖励、存档结构
-js/game.js                 界面流程、回合演出、画符交互、双层 HP/MP 条
-js/scene.js                Canvas 地牢氛围、火把、余烬、刀光与施法特效
-js/audio.js                WebAudio 合成音效与氛围声
-js/sprites.js              自动生成的像素立绘（PNG data URI）
-js/monster_sprites.js      怪物加入文档提供的 11 张怪物立绘（PNG data URI）
-js/test_sprite.js          修改文档提供的测试怪物立绘（PNG data URI）
-js/pixelfx.bundle.js       pixelfx 子集（仅敌方扣血数字，MIT）
-js/pixelfx_damage.js       敌人右侧扣血数字的 Canvas 播放器
-assets/test_knight.png     测试怪物原始图片
-assets/monsters/           去背景后的 11 张怪物立绘
-assets/                    其他 1× 立绘与预览图
-dist/pixel-blade-echo.html 单文件离线版
-tools/gen_art.py           生成像素立绘
-tools/make_test_sprite.py  嵌入测试怪物图片
-tools/bundle_pixelfx.mjs   打包 pixelfx 子集
-tools/build_single.py      打包单文件版
-tests/core.test.js         规则与边界测试
-tests/balance.js           数值模拟
-THIRD_PARTY_NOTICES.md     第三方许可与来源
-```
-
-## 开发与验证
+That writes a transparent PNG of every frame in a grid and an Aseprite-style JSON (frame rects, durations, and
+`meta.pixelfx` with fps, loop, columns and the pivot). Phaser's atlas loader and the Aseprite importers for Godot
+and Unity read it. `node tools/sheets.mjs` exports the whole library to `sheets/`.
+
+Any effect takes a `palette` (a dark-to-bright ramp of hex colors), so a fire can burn blue and a heal can glow
+pink without touching its code:
 
 ```bash
-# 规则测试
-node tests/core.test.js
-
-# 数值模拟
-node tests/balance.js
-
-# 重新生成像素立绘
-python tools/gen_art.py
-python tools/make_test_sprite.py
-
-# 重新打包 pixelfx 子集与单文件版
-node tools/bundle_pixelfx.mjs
-python tools/build_single.py
+node tools/render.mjs fire/torch --gif --opts '{"palette": ["#102","#215","#43a","#8cf","#cff","#fff"]}'
 ```
 
-界面验收使用无头 Edge + Chrome DevTools Protocol（`tools/cdp_*.js`），覆盖标题、开局五选二、战斗、符阵、地图、随机事件、商店刷新、暂停/继续、死亡与通关流程，并验证了 390×844 竖屏、375×667 小屏、844×390 横屏与 1280×720 桌面布局。
+## acting.
 
-## 已知限制
+<p align="center">
+  <img src="docs/readme/acts.gif" width="800" alt="A grey dummy fighting a straw target: a three-stroke sword combo, a hammer smash, a ground pound, a holy smite, a frost nova and a run with after-images, each with a wind-up, a freeze on contact and a recovery.">
+</p>
 
-- 存档使用浏览器 `localStorage`；清除站点数据会重置进度。个别浏览器对 `file://` 存储有限制，此时请用本地服务器方式运行。
-- 音频需要一次用户手势后才会启动，这是浏览器自动播放策略，不是故障。
-- 每层自动保存到临时存档。战斗中直接刷新页面会回到上一个自动存档点；从暂停菜单回到主页面会保存当前战斗，之后可继续。
-- `window.__PBE` 与 `?demo=` 是开发期验收入口，普通游玩不需要。
+An effect on its own looks like a sticker. What sells a hit is the body around it: the wind-up that says something is
+coming, the freeze on contact, the target rocking back, the recovery. So the 61 effects with a character, and the 12
+moves, say what the body does and when:
 
----
+```js
+export const act = {
+  target: { x: 58 },
+  poses: [
+    [-0.55, GUARD],            // he starts before the effect does (t = 0 is the effect's first frame)
+    [-0.3, WIND_UP],
+    [0, CUT, "snap"],          // "snap" holds the last pose and jumps on the key
+    [0.06, FOLLOW_THROUGH, "snap"],
+    [0.86, GUARD],
+  ],
+  hits: [{ t: 0.06, stop: 0.14, shake: 0.18, amp: 2, push: 2.8, straw: 18 }],   // freeze for 0.14 s on contact
+};
+```
 
-常规像素美术由脚本生成，音效由 WebAudio 实时合成。敌方扣血数字特效使用 **pixelfx 0.3.0**（MIT License，https://github.com/patch-gg/pixelfx），其核心子集与 `damage-number` 已打包进游戏；完整许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+**Play the whole thing**, character and target included, by swapping `createFx` for `createAct`:
+
+```js
+import { createFrame, clearFrame, createAct, composite } from "pixelfx";
+import * as slash from "pixelfx/fx/melee/sword-slash";
+
+const act = createAct(slash, { x: 80, y: 140 });
+
+function tick(dt) {
+  act.update(dt);                                  // holds still by itself during a freeze
+  clearFrame(frame);
+  act.draw(frame);                                 // { body: false } and { target: false } leave them out
+  composite(frame, img.data, backgroundColor);
+  const [sx, sy] = act.shake;                      // throw the picture this far
+  ctx.putImageData(img, sx, sy);
+}
+```
+
+**Got your own character?** Effect ids haven't changed and a sprite sheet is still the effect alone, so existing games
+keep working. (Effects drawn on the body paint the stock dummy, so regenerate those if you ship them.) The timing is plain data: read `slash.act`, or `meta.pixelfx.act` in a sprite sheet's
+JSON (`windup`, `recovery`, `hits` with `t` and `freeze`, `poses`). Start your own wind-up animation that long before the effect, and
+stop updating everything for `freeze` seconds at each hit.
+
+Effects drawn on the body (frost, poison, a scan line) are written against the standing character and follow him
+wherever he goes: each pixel of a pose knows which pixel of the standing body it came from. `node tools/act.mjs
+<id> --sheet` bakes a whole act, character included, into a sprite sheet.
+
+The body is yours to use too: `skeleton(pose)` gives you every joint of a pose in 3D, to hang your own things on, and
+`posedParts(pose)` gives you each part drawn on its own.
+
+## the skill.
+
+The `pixelfx` skill teaches Claude Code to find, use, export and make effects. Install it as a plugin:
+
+```
+/plugin marketplace add patch-gg/pixelfx
+/plugin install pixelfx@pixelfx
+```
+
+or copy `skills/pixelfx` into `~/.claude/skills/`. Then ask for what you want:
+
+- "Add a frost nova to my mage's ultimate."
+- "Make five takes on a coin pickup sparkle and show me the best two."
+- "Export the fire and explosions categories as sprite sheets for Godot."
+- "This hit effect feels floaty. Make it punchier."
+- "Give this spell a wind-up and make the enemy react to it."
+
+## make your own.
+
+```bash
+node tools/new.mjs arcane/my-spell       # a working starting point (add --loop for a loop)
+node tools/render.mjs arcane/my-spell    # records/arcane/my-spell/contact.png: look at it
+node tools/check.mjs arcane/my-spell     # spills, seams, unseeded randomness, slow frames
+```
+
+Then go round: look at the contact sheet, fix the worst thing, render again. `--gif` and `--mp4` show the motion,
+`--all` shows every frame. `node tools/act.mjs arcane/my-spell` shows an act as consecutive 12 fps steps, because motion
+bugs don't show in samples. [docs/AUTHORING.md](docs/AUTHORING.md) has the contract, the drawing API and the quality
+bar. `node tools/serve.mjs` runs the gallery locally with your effects in it.
+
+## how it works.
+
+- **Two kinds of effect, no images.** Pure effects export `draw(p, t, o)`, the frame at `t` seconds from `t` alone, so
+  loops tile with no seam. Simulated effects export `create(o)` and step real particles, debris and lights at 120 Hz,
+  so sparks bounce and smoke rolls the same at any frame rate.
+- **Two buffers.** `color` takes pixels: opaque, dithered or truly translucent. `light` takes additive glow, added on
+  top. Hot things look hot because of the light buffer.
+- **Seeded everything.** Every random number comes from the effect's seed, so frame 40 is the same every time.
+- **Local space.** Effects draw around their own origin; the painter places, mirrors and rotates them. Directional
+  effects face right. A 24×38 stock character stands in for status effects, auras and hits.
+- **A real skeleton, drawn down to pixels.** The grey dummy is neutral on purpose, so the eye goes to the move and any effect's
+  colors read on it. He's a 3D skeleton with fixed-length bones, pelvis to spine to shoulders, rendered in a few flat tones with one clean
+  ink line, the way Dead Cells makes its sprites. So he can twist, bend and really turn round, and depth decides what's in front. Poses hold on 12 fps
+  steps, the way hand-drawn sprites do, while particles run at full rate.
+- **Same frame shape as Sprite Fusion's VFX** (`{ w, h, ox, oy, color, light }`), so both libraries can draw into
+  one frame.
+
+## license.
+
+MIT, code and effects. Use them in anything, commercial included. Parts are adapted from Hugo Duprez's MIT effects
+and from Hollow Crown's MIT source, and the Patch Pixel font in `gallery/fonts` is Patch's own and not covered: see
+[NOTICE.md](NOTICE.md).
+
+Made by [Patch](https://patch.gg).
